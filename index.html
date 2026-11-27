@@ -216,7 +216,7 @@ function place(no,q){const p=PLAN[no]||{},s=surface(q.wall)||p.s||'',same=s===p.
 /* ===== 資料:試算表讀不到時使用示範資料 ===== */
 const SAMPLE_NOTES=[
  {type:'哲學題',no:'001',title:'如果沒有人認識我，「我」還會是現在的我嗎？',text:'我們對自己的理解，很大程度來自別人的眼光。\n例如「我是好學生」、「我是內向的人」、「我是某人的朋友」。\n如果世界上沒有任何人認識我，我對自己的認知會不會完全不同？',extra:''},
- {type:'這是你嗎',no:'001',title:'這是你嗎？',text:'你說「都可以」的時候，\n其實有很多不可以。',extra:'(你不同意？那就交給你第一個想到的人。)'}];
+ {type:'這是你嗎',no:'001',title:'疑是似你?',text:'你說「都可以」的時候，\n其實有很多不可以。',extra:'(你不同意？那就傳給你第一個想到的人。)'}];
 const SAMPLE_WORKS=[
  {no:'037',title:'未明',artist:'Kuanbon',medium:'油畫棒',size:'30 × 50 cm',color:'#1b3350',display:'掛牆',wall:'長牆前段',order:1},
  {no:'038',title:'未定',artist:'Kuanbon',medium:'複合媒材',size:'40 × 40 cm',color:'#1b3350',display:'掛牆',wall:'長牆前段',order:2},
@@ -251,7 +251,9 @@ function loadSheet(){const g=n=>fetchTab(CFG.guideId,n),t=n=>fetchTab(CFG.tourId
    return{no,title:x.title,artist:au.name||'',color:col[x.artist_id]||au.color||'',medium:x.medium||x.medium_type||'',type:x.medium_type||'',size:x.size||'',concept:x.concept||'',
     image:q.image||x.image||'',audio:q.audio||x.audio||'',spot:place(no,q)}});
   const kv={};if(has(s,['key','value']))s.forEach(x=>kv[x.key]=x.value);DATA.submit=!!kv.submit_url}
- if(has(n,['type','title','text'])){const list=n.filter(x=>x.title||x.text).map(x=>({type:x.type.indexOf('哲')>=0?'哲學題':'這是你嗎',no:pad3(x.no||''),title:x.title,text:x.text,extra:x.extra||''}));if(list.length)DATA.notes=list}
+ if(has(n,['type','title','text'])){const list=n.filter(x=>x.title||x.text).map(x=>({type:x.type.indexOf('哲')>=0?'哲學題':'這是你嗎',no:pad3(x.no||''),title:x.title,text:x.text,extra:x.extra||''}));if(list.length){DATA.notes=list;
+  /* 觀眾抽過的紙條,跟著試算表的最新內容更新 */
+  if(S.drawn){S.drawn=S.drawn.map(d=>list.find(x=>x.type===d.type&&x.no===d.no)||d);save()}}}
  /* 場地尺寸:A 欄編號、G 欄量測值(全形數字也接受) */
  if(v.some(r=>r[0]==='1'&&r[1]==='平面'))v.forEach(r=>{const id=(r[0]||'').trim(),n=parseFloat(String(r[6]||'').normalize('NFKC'));if(id in M&&n>=0&&n<3000&&(n>0||/a$/.test(id))){M[id]=n;DATA.measured=true}});
 })}
@@ -291,7 +293,9 @@ function loadImg(list,ok,fail){let i=0;const next=()=>{if(i>=list.length){fail&&
 const driveId=u=>{const m=String(u).match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return/google/.test(u)&&m?m[1]:''};
 /* 導覽表裡的示範檔名(w002.jpg…)視為尚未上傳 */
 const imageOf=w=>{const u=String(w.image||'').trim();return/^w0\d\d\.jpe?g$/i.test(u)?'':u};
-const colorOf=w=>/^#?[0-9a-f]{6}$/i.test(w.color||'')?'#'+w.color.replace('#',''):'#2f4560';
+/* 試算表顏色欄可填一色,或兩色(例如 #f4c51d + #d52c38) */
+const colorsOf=w=>{const l=String(w.color||'').split(/[\s+＋,，、\/&]+/).filter(x=>/^#?[0-9a-f]{6}$/i.test(x)).slice(0,2).map(x=>'#'+x.replace('#',''));return l.length?l:['#2f4560']};
+const swatch=w=>{const[a,b]=colorsOf(w);return b?'linear-gradient(90deg,'+a+' 50%,'+b+' 50%)':a};
 const oneLine=s=>String(s||'').replace(/\s*\n\s*/g,' ').trim();
 function sources(w,size){const u=imageOf(w),list=[],id=driveId(u);
  if(id)list.push('https://lh3.googleusercontent.com/d/'+id+'=w'+size);
@@ -326,7 +330,7 @@ function labelTex(w){const[c,x]=canvas(512,288);x.fillStyle='#fff';x.fillRect(0,
  x.fillStyle='#111';x.textAlign='right';x.font='96px "Noto Sans TC",system-ui,sans-serif';x.fillText(w.no,482,108);x.textAlign='left';
  fitText(x,w.title,44,w.no?258:440,'bold');x.fillText(w.title,36,80);fitText(x,w.artist,36,260);x.fillText(w.artist,36,176);
  const info=[w.medium,w.size].map(oneLine).filter(Boolean).join(' / ');fitText(x,info,32,264);x.fillText(info,36,236);
- x.fillStyle=colorOf(w);x.fillRect(322,128,154,134);const t=makeTex();fill(t,c);return t}
+ const[c1,c2]=colorsOf(w);x.fillStyle=c1;x.fillRect(322,128,154,134);if(c2){x.fillStyle=c2;x.fillRect(399,128,77,134)}const t=makeTex();fill(t,c);return t}
 function holder(w,asp,clear){const W=asp>=1?512:Math.round(512*asp),H=asp>=1?Math.round(512/asp):512,[c,x]=canvas(Math.max(64,W),Math.max(64,H));
  x.fillStyle='#e8e3da';x.fillRect(0,0,c.width,c.height);x.fillStyle='#5b5147';x.textAlign='center';x.font=Math.round(c.width*.26)+'px system-ui';x.fillText(w.no,c.width/2,c.height/2);
  fitText(x,'作品照片待上傳',Math.round(c.width*.08),c.width*.9);x.fillText('作品照片待上傳',c.width/2,c.height*.72);return c}
@@ -587,9 +591,12 @@ $('fab').onclick=()=>{stopTour();openTicket()};
 $('skipIn').onclick=()=>{document.body.classList.add('hasTicket');$('fab').hidden=false;walkIn()};
 
 /* ===== 票券 ===== */
-function noteHTML(n){const nl=s=>esc(s).replace(/\\n|\n/g,'<br>');
- return n.type==='哲學題'?'<div class="note q"><h4>'+nl(n.title)+'</h4><p>'+nl(n.text)+'</p>'+(n.extra?'<small>'+nl(n.extra)+'</small>':'')+'</div>':
- '<div class="note y"><div><h4>'+esc(n.title||'這是你嗎？')+'</h4><b>#'+esc(n.no)+'</b></div><div><p>'+nl(n.text)+'</p>'+(n.extra?'<small>'+nl(n.extra)+'</small>':'')+'</div></div>'}
+function noteHTML(n){const nl=s=>esc(String(s).trim()).replace(/\\n|\n/g,'<br>'),extra=n.extra?'<small>'+nl(n.extra)+'</small>':'';
+ if(n.type==='哲學題')return'<div class="note q"><h4>'+nl(n.title)+'</h4><p>'+nl(n.text)+'</p>'+extra+'</div>';
+ /* 固定版面:左=標題、分隔線、編號;右=內文、小字。內文若填在標題欄,一樣放到右邊 */
+ let title=String(n.title||'').trim(),text=String(n.text||'').trim();
+ if(!text&&title&&!/似/.test(title)){text=title;title=''}
+ return'<div class="note y"><div><h4>'+nl(title||'疑是似你?')+'</h4><b>#'+esc(n.no)+'</b></div><div><p>'+nl(text)+'</p>'+extra+'</div></div>'}
 /* 對折的紙條:右半固定在黏貼處,左半沿中線翻過去,背面是空白紙 */
 function flapHTML(cls){const page='<div class="page">'+S.drawn.map(noteHTML).join('')+'</div>';
  return'<div id="flap" class="'+cls+'" role="button" tabindex="0" aria-label="對折或打開紙條" aria-expanded="'+(cls!=='folded')+'"><div class="half r">'+page+'</div><div class="half l"><div class="face">'+page+'</div><div class="face rear" aria-hidden="true"><div class="note"></div><div class="note">點一下打開</div></div></div></div>'}
@@ -678,7 +685,7 @@ function openDraw(){openOv('draw',X+'<div class="dhead"><button class="back" dat
 
 /* ===== 作品資訊 ===== */
 let listTop=0;
-function openList(){openOv('list',X+'<h2>作品目錄</h2><p class="sub">共 '+DATA.works.length+' 件，點一下看介紹</p><div class="cat">'+DATA.works.map((w,i)=>'<button data-w="'+i+'"><b>'+esc(w.no)+'</b><span>'+esc(w.title)+'<small>'+esc(w.artist)+'</small></span><i style="background:'+colorOf(w)+'"></i></button>').join('')+'</div>');
+function openList(){openOv('list',X+'<h2>作品目錄</h2><p class="sub">共 '+DATA.works.length+' 件，點一下看介紹</p><div class="cat">'+DATA.works.map((w,i)=>'<button data-w="'+i+'"><b>'+esc(w.no)+'</b><span>'+esc(w.title)+'<small>'+esc(w.artist)+'</small></span><i style="background:'+swatch(w)+'"></i></button>').join('')+'</div>');
  $('sheet').scrollTop=listTop;$('sheet').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{listTop=$('sheet').scrollTop;openWork(DATA.works[+b.dataset.w],true)})}
 /* 語音導覽:音檔放在網頁旁的 audio 資料夾,檔名「作者-作品名.mp3」會自動對應(找得到才顯示)。
    試算表 audio 欄有填就以它為準,可只填檔名。雲端硬碟連結讀取慢,只放一個開啟連結。 */
@@ -701,7 +708,7 @@ function voiceBind(){const a=$('sheet').querySelector('audio');if(!a)return;cons
  if(!box.hasAttribute('data-auto')){a.onerror=()=>a.nextElementSibling.hidden=false;return}
  const u=a.getAttribute('data-src');fetch(u,{method:'HEAD'}).then(r=>{if(r.ok&&box.isConnected){a.preload='auto';a.src=u;box.hidden=false}}).catch(()=>{})}
 function openWork(w,fromList){const list=sources(w,1200);
- openOv('work',X+(fromList?'<button class="back" data-do="list">← 目錄</button>':'')+(list.length?'<img id="wimg" alt="'+esc(w.title)+'">':'<div class="noimg">作品照片待上傳</div>')+'<p class="num">'+esc(w.no)+'</p><h2>'+esc(w.title)+'</h2><p class="by"><i style="background:'+colorOf(w)+'"></i>'+esc(w.artist)+'</p><p class="sub">'+esc([w.medium,w.size].map(oneLine).filter(Boolean).join(' / '))+'</p>'+
+ openOv('work',X+(fromList?'<button class="back" data-do="list">← 目錄</button>':'')+(list.length?'<img id="wimg" alt="'+esc(w.title)+'">':'<div class="noimg">作品照片待上傳</div>')+'<p class="num">'+esc(w.no)+'</p><h2>'+esc(w.title)+'</h2><p class="by"><i style="background:'+swatch(w)+'"></i>'+esc(w.artist)+'</p><p class="sub">'+esc([w.medium,w.size].map(oneLine).filter(Boolean).join(' / '))+'</p>'+
  voiceHTML(w)+(w.concept?'<section class="card"><h3>作品理念</h3><p class="pre">'+esc(w.concept)+'</p></section>':'')+'<button class="main" data-do="close">回到看展</button>');
  voiceBind();
  const im=$('wimg');if(im){const id2=driveId(imageOf(w));if(id2)list.splice(1,0,'https://drive.google.com/thumbnail?id='+id2+'&sz=w1200');let i=0;
