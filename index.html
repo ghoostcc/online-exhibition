@@ -150,6 +150,7 @@ body[data-mode="out"] .in,body[data-mode="in"] .out{display:none}
 #saved{background:var(--card);border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 #saved img{width:min(220px,70%);box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .join{font-weight:700;background:linear-gradient(transparent 60%,var(--yellow) 60%)}
+.join a{color:inherit;text-decoration:none;display:inline-block;padding:2px 0}.join a:hover{text-decoration:underline}.join a::after{content:' →'}
 /* artwork */
 #wimg{display:block;max-height:46vh;object-fit:contain;align-self:center;border:8px solid #fff;box-shadow:0 0 0 3px #8a6438,0 8px 20px rgba(0,0,0,.25);margin-top:6px}
 .gal{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
@@ -1028,7 +1029,7 @@ function openDraw(){openOv('draw',X+'<div class="dhead"><button class="back" dat
  toolHTML()+'<div class="acts"><button id="undo">復原</button><button id="wipe">清空</button><button id="dl" class="main">下載作品</button></div><div id="saved" hidden></div>');
  const base=$('base');ovClean=pad(base,$('live'),'drawing',()=>$('saved').hidden=true);
   $('dl').onclick=()=>{const[c,g]=canvas(834,912);g.fillStyle='#fbfaf6';g.fillRect(0,0,834,912);g.drawImage(base,0,0);const url=c.toDataURL('image/png'),name='我之所以是我_我的畫.png';
-  const box=$('saved');box.hidden=false;box.innerHTML='<h3>你的作品</h3><img src="'+url+'" alt="你的作品"><p>如果沒有自動儲存，請長按圖片儲存。</p>'+(DATA.submit?'<p class="join">想讓它上牆？之後可以到《我之所以是我》作品導覽投稿。</p>':'')+'<button id="again" class="ghost">繼續畫</button>';
+  const box=$('saved');box.hidden=false;box.innerHTML='<h3>你的作品</h3><img src="'+url+'" alt="你的作品"><p>如果沒有自動儲存，請長按圖片儲存。</p>'+'<p class="join"><a href="https://ghoostcc.github.io/Navigation-system/#join" target="_blank" rel="noopener">想讓它上牆？之後可以到《我之所以是我》作品導覽投稿。</a></p>'+'<button id="again" class="ghost">繼續畫</button>';
   $('again').onclick=()=>box.hidden=true;box.scrollIntoView({block:'nearest',behavior:'smooth'});
   const link=blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
   c.toBlob(blob=>{if(!blob)return;if(saver){saver.save({filename:name,data:blob}).catch(()=>{});return}let file;try{file=new File([blob],name,{type:'image/png'})}catch(e){}
