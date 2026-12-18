@@ -117,6 +117,8 @@ body[data-mode="out"] .in,body[data-mode="in"] .out{display:none}
 .hold .fg,.hold canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 .hold .fg{clip-path:polygon(14.22% 22.44%,9.69% 26.00%,9.69% 27.56%,8.44% 28.22%,8.12% 29.00%,6.88% 29.89%,6.88% 32.11%,6.41% 32.67%,6.41% 33.11%,8.75% 34.67%,8.75% 35.44%,8.28% 35.78%,8.28% 36.11%,7.97% 36.33%,7.97% 36.89%,8.28% 37.11%,12.34% 37.11%,12.66% 37.33%,12.81% 39.00%,14.37% 40.11%,14.37% 40.33%,14.69% 40.33%,15.62% 41.00%,16.25% 41.00%,17.03% 40.33%,17.50% 40.33%,17.97% 40.00%,19.06% 39.89%,19.53% 40.22%,19.53% 40.56%,20.00% 41.22%,20.94% 41.33%,21.41% 40.78%,21.41% 39.67%,21.72% 39.44%,21.88% 38.67%,22.66% 38.22%,23.28% 38.22%,23.75% 38.67%,23.91% 39.44%,24.38% 40.00%,24.53% 41.11%,25.00% 41.56%,26.25% 45.89%,26.72% 46.11%,27.34% 45.78%,27.34% 44.67%,26.88% 44.11%,26.88% 43.44%,26.56% 43.00%,26.56% 42.44%,26.09% 41.67%,25.47% 39.44%,25.78% 39.22%,26.56% 39.22%,27.50% 38.56%,27.81% 37.11%,29.38% 35.89%,30.31% 35.89%,30.63% 35.67%,31.25% 35.67%,31.72% 35.33%,31.87% 34.22%,33.59% 33.00%,33.59% 28.44%,31.72% 27.33%,31.72% 25.22%,29.06% 23.33%,25.31% 23.22%,23.59% 22.11%,22.50% 22.11%,22.03% 22.44%,20.78% 22.44%,20.31% 22.11%,19.38% 22.11%,18.44% 22.78%,18.44% 23.11%,17.81% 23.56%,16.72% 23.56%,15.00% 22.44%)}
 .hold canvas{pointer-events:none;clip-path:polygon(0.00% 0.00%,100.00% 0.00%,100.00% 41.44%,91.88% 41.44%,88.28% 42.67%,84.38% 43.78%,78.12% 45.11%,70.31% 46.33%,62.50% 47.33%,54.69% 48.44%,46.88% 49.67%,43.44% 50.22%,39.84% 49.44%,35.62% 48.33%,31.72% 47.56%,27.81% 46.78%,23.91% 46.00%,20.00% 45.11%,16.09% 44.22%,12.19% 43.22%,9.38% 42.11%,0.00% 42.11%)}
+.ftray{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ftray button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;background:var(--card);font-size:12px}.ftray img{width:100%;max-width:52px;height:auto;pointer-events:none}
+@media(max-width:420px){.ftray{grid-template-columns:repeat(3,1fr)}}
 .hold.drawing{width:min(340px,100%)}.hold.drawing .top{pointer-events:auto;touch-action:none;cursor:crosshair}.hold.drawing #thumb{display:none}
 #fTools:not([hidden]){display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}#fTools .sub{padding:0 46px}
 .hold.held{transform:translateY(-12px) rotate(-6deg) scale(1.07);filter:drop-shadow(0 18px 18px rgba(0,0,0,.3))}
@@ -152,6 +154,8 @@ body[data-mode="out"] .in,body[data-mode="in"] .out{display:none}
 .join{font-weight:700;background:linear-gradient(transparent 60%,var(--yellow) 60%)}
 .join a{color:inherit;text-decoration:none;display:inline-block;padding:2px 0}.join a:hover{text-decoration:underline}.join a::after{content:' →'}
 /* artwork */
+/* 作品照片後方:灰色攝影棚漸層 */
+.wbg,#phview{background:linear-gradient(180deg,#e2e1df 0%,#c9c8c6 62%,#b3b2b0 100%);border-radius:12px}.wbg{display:flex;justify-content:center;padding:14px 8px;margin-top:6px}
 #wimg{display:block;max-height:46vh;object-fit:contain;align-self:center;border:8px solid #fff;box-shadow:0 0 0 3px #8a6438,0 8px 20px rgba(0,0,0,.25);margin-top:6px}
 .gal{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
 #phview{position:relative;width:100%;height:46vh;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
@@ -227,7 +231,15 @@ body[data-mode="out"] .in,body[data-mode="in"] .out{display:none}
 .edtools .colors{gap:5px}
 @media(orientation:landscape) and (max-height:600px){#ed{flex-direction:row}.edtools{width:300px;justify-content:center;overflow-y:auto;max-height:100%}}
 /* 留言本 */
-.guest #sheet{width:min(440px,100%)}
+.guest #sheet{width:min(520px,100%)}
+.gbook{position:relative;min-height:320px;background:#fffaf0;border-radius:6px 14px 14px 6px;border-left:14px solid #c9a47e;box-shadow:inset 10px 0 12px -10px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.12);padding:12px 18px 14px;perspective:900px;overflow:hidden}
+.gpage{transform-origin:left center}.gpage.fr{animation:gflipr .42s ease}.gpage.fl{animation:gflipl .42s ease}
+@keyframes gflipr{from{transform:rotateY(-65deg);opacity:.2}to{transform:none;opacity:1}}@keyframes gflipl{from{transform:rotateY(55deg);opacity:.2}to{transform:none;opacity:1}}
+.gload{text-align:center;color:var(--soft);padding:110px 0}
+.gent{padding:11px 0;border-bottom:1px dashed rgba(120,90,60,.3)}.gent:last-child{border-bottom:0}.gent time{font-size:12px;color:var(--soft)}.gent b{margin-left:9px;font-size:14.5px}.gent p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px;font-size:15px;line-height:1.65;font-weight:500}
+.gtitle{text-align:center;font-weight:800;font-size:16px}.gnote{text-align:center;color:var(--soft);font-size:13.5px}
+.gnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.gnav span{font-size:13.5px;font-weight:700;min-width:76px;text-align:center}.gnav button{padding:6px 12px;background:var(--card)}.gnav button:disabled{opacity:.4}
+#gwrite{align-self:center}
 .form{display:flex;flex-direction:column;gap:12px}
 .form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
 .form label small{font-weight:400;color:var(--soft)}
@@ -783,7 +795,14 @@ function build(){
    'a8R b8P a7N b7P a6B b6P a5Q b5P a4K b4N a3B b2P c2P a1R b1P'.split(' ').forEach(k=>piece(k,GN));
    'e8P d7N g7P g6P h6B e5P h5K f4P h4R e3B f3N g3Q g2P f1P h1R'.split(' ').forEach(k=>piece(k,WH));
    const w48=DATA.works.find(w=>w.no==='048');
-   if(w48){flatQuad(x0+.09,fh+.003,fz,LW,LH,-1,labelTex(w48));hit(w48,bx-.13,fh,bz-.13,bx+.13,fh+.07,bz+.13);V.placed.push({no:'048',s:'獨立展台',z:fz,y0:fh,w:.34,h:.07})}}}
+   /* 鏡子:兩片小鏡子立在棋盤沒有椅子的那一側(-x),往後仰、鏡面朝向椅子 */
+   {const th=22*Math.PI/180,sn=Math.sin(th),cs=Math.cos(th),xm=bx-.12-.014,ym=fh+.004,pw=.105,ph=.095,gap=.004,mt=makeTex(),[mc,mg]=canvas(128,128),gr=mg.createLinearGradient(0,0,128,128);
+    gr.addColorStop(0,'#f6f8fa');gr.addColorStop(.42,'#c9d0d6');gr.addColorStop(.55,'#eef1f3');gr.addColorStop(1,'#b3bbc2');mg.fillStyle=gr;mg.fillRect(0,0,128,128);fill(mt,mc);
+    for(const sg of[-1,1]){const za=sg>0?bz+gap/2:bz-gap/2-pw,zb=za+pw;
+     pbox([xm,ym,za],[0,0,pw],[-ph*sn,ph*cs,0],[-.007*cs,-.007*sn,0],[.93,.93,.92]);
+     const f=.0008,i=.005,P=(zz,up)=>[xm-up*sn+f*cs,ym+up*cs+f*sn,zz];
+     texQuad(P(zb-i,ph-i),P(za+i,ph-i),P(za+i,i),P(zb-i,i),mt)}}
+   if(w48){flatQuad(x1-.09,fh+.003,fz,LW,LH,1,labelTex(w48));hit(w48,bx-.13,fh,bz-.13,bx+.13,fh+.07,bz+.13);V.placed.push({no:'048',s:'獨立展台',z:fz,y0:fh,w:.34,h:.07})}}}
  for(const k in V.stands)if(k!=='中展台'&&k!=='獨立展台')onStand(on(k),V.stands[k]);
  if(on('中展台').length)kate(on('中展台')[0]);
  /* 燈光 */
@@ -963,20 +982,65 @@ function openTicket(fresh){const pasted=S.pasted&&S.drawn;
  const f=$('flap');if(f){f.onclick=()=>{S.folded=!f.classList.contains('folded');save();f.classList.remove('fresh');f.classList.toggle('folded',S.folded);f.parentNode.classList.toggle('folded',S.folded);f.setAttribute('aria-expanded',!S.folded)};
   f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}}}}
 
+/* ===== 花束:從下方選空白的花,擺在花束上,可隨機上色 ===== */
+const FL=[['daisy','雛菊'],['tulip','鬱金香'],['rose','玫瑰'],['sun','向日葵'],['cosmos','波斯菊'],['lav','薰衣草']];
+const FPAL=['#e8465a','#f28c38','#f6c945','#7cc06b','#4ba3c7','#8f6bd1','#ee8fb4','#d9534f','#ffb3a7','#fff4c9'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function randColor(k){if(k==='sun')return[rnd(['#f6c945','#f7b733','#ee9b3a']),'#6b4226'];if(k==='lav')return[rnd(['#8f6bd1','#6c7fd8','#b087d9','#a05fc4']),'#6c7fd8'];
+ if(k==='daisy'||k==='cosmos')return[rnd(FPAL.concat(['#ffffff','#ffffff'])),rnd(['#f6c945','#e8873a','#7b4a2b'])];return[rnd(FPAL),rnd(['#f6c945','#e8873a','#c0392b'])]}
+/* 原點是花心,花莖往下長;空白的花只有輪廓,上色後才有顏色 */
+function drawFlower(g,f){g.save();g.translate(f.x,f.y);g.rotate(f.r);g.scale(f.s,f.s);g.lineJoin=g.lineCap='round';g.lineWidth=3.2;g.strokeStyle='#4b3b34';
+ const P=f.c?f.c[0]:'#fffdf8',C=f.c?f.c[1]:'#fffdf8',G=f.c?'#6ba85a':'#fffdf8',F=()=>{g.fill();g.stroke()};
+ g.fillStyle=G;g.beginPath();g.rect(-5,28,10,300);F();
+ if(f.k!=='lav')for(const sg of[-1,1]){g.beginPath();g.ellipse(sg*20,150,24,9,sg*.6,0,6.283);F()}
+ g.fillStyle=P;
+ const petals=(n,cy,rx,ry,rot)=>{for(let i=0;i<n;i++){g.save();g.rotate(rot+i*6.283/n);g.beginPath();g.ellipse(0,cy,rx,ry,0,0,6.283);F();g.restore()}},disc=(r,col)=>{g.fillStyle=col;g.beginPath();g.arc(0,0,r,0,6.283);F();g.fillStyle=P};
+ if(f.k==='daisy'){petals(12,-44,13,28,0);disc(17,C)}
+ else if(f.k==='cosmos'){petals(8,-36,19,32,0);disc(11,C)}
+ else if(f.k==='sun'){petals(16,-56,10,25,0);disc(34,C);if(f.c){g.fillStyle='rgba(255,220,150,.5)';for(let i=0;i<14;i++){const a=i*2.4,r=6+i*1.8;g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r,1.8,0,6.283);g.fill()}}}
+ else if(f.k==='rose'){petals(5,-27,23,27,0);disc(27,P);g.beginPath();g.arc(0,0,16,.4,5.4);g.stroke();g.beginPath();g.arc(2,2,8,3.5,8.5);g.stroke()}
+ else if(f.k==='tulip'){g.beginPath();g.moveTo(0,12);g.bezierCurveTo(-48,6,-44,-48,-30,-74);g.bezierCurveTo(-16,-54,-6,-46,0,-36);g.closePath();F();
+  g.beginPath();g.moveTo(0,12);g.bezierCurveTo(48,6,44,-48,30,-74);g.bezierCurveTo(16,-54,6,-46,0,-36);g.closePath();F();
+  g.beginPath();g.moveTo(0,12);g.bezierCurveTo(-24,-4,-20,-54,0,-82);g.bezierCurveTo(20,-54,24,-4,0,12);g.closePath();F()}
+ else if(f.k==='lav'){for(let i=0;i<9;i++){const y=-84+i*13;for(const sg of[-1,1]){g.beginPath();g.ellipse(sg*9,y+(sg>0?6:0),8,12,sg*.5,0,6.283);F()}}g.beginPath();g.ellipse(0,-92,7,13,0,0,6.283);F()}
+ g.restore()}
+const flThumb=k=>{const[c,g]=canvas(96,150);drawFlower(g,{k,x:48,y:52,s:.5,r:0,c:null});return c.toDataURL('image/png')};
+const FMAX=8;
 function openFlower(){openOv('flower',X+'<button class="back" data-do="ticket">← 票券</button><h2><span class="mk">一束送給自己的花</span></h2><p class="en">YOU DESERVE<br>A BOUQUET</p>'+
- '<div id="fTools" hidden><p class="sub">在花束上方畫花，花莖往下畫，就像插進紙捲裡。雛菊會一直都在。</p>'+toolHTML()+'<div class="acts"><button id="undo">復原</button><button id="wipe">清空</button><button id="fDone" class="main">插好了</button></div></div>'+
- /* 圖層由下到上:花束底圖 → 觀眾畫的花(只露在紙捲上緣以上) → 雛菊 → 大拇指 */
- '<div class="hold" id="hold">'+img('bouquet','雛菊花束')+'<canvas id="fbase" width="640" height="900"></canvas><canvas id="flive" class="top" width="640" height="900" aria-label="在花束上畫花"></canvas>'+img('bouquet','','fg')+'<button id="thumb" aria-label="按住大拇指拿起花束"><span>按住這裡</span></button></div><p class="sub" id="holdMsg">把大拇指放在虛線上，拿起這束花</p><button id="fDraw" class="main"></button>'+
+ '<div id="fTools" hidden><p class="sub">點下面的花，把它加進花束，再用手指拖到喜歡的位置。雛菊會一直都在。</p>'+
+ '<div class="ftray" role="group" aria-label="花的種類">'+FL.map(([k,n])=>'<button data-fk="'+k+'" type="button" aria-label="加入'+n+'"><img src="'+flThumb(k)+'" alt=""><span>'+n+'</span></button>').join('')+'</div>'+
+ '<label class="size">大小<input type="range" id="fsize" min="50" max="170" value="100" disabled></label><label class="size">角度<input type="range" id="frot" min="-60" max="60" value="0" disabled></label>'+
+ '<p class="err" id="fmsg" hidden></p><div class="acts"><button id="fcolor" class="main" type="button">隨機上色</button><button id="fdel" type="button" disabled>移除這朵</button><button id="fwipe" type="button">全部清空</button><button id="fDone" class="main" type="button">插好了</button></div></div>'+
+ /* 圖層由下到上:花束底圖 → 觀眾插的花(只露在紙捲上緣以上) → 雛菊 → 大拇指 */
+ '<div class="hold" id="hold">'+img('bouquet','雛菊花束')+'<canvas id="fbase" width="640" height="900"></canvas><canvas id="flive" class="top" width="640" height="900" aria-label="花束,可以拖動花朵"></canvas>'+img('bouquet','','fg')+'<button id="thumb" aria-label="按住大拇指拿起花束"><span>按住這裡</span></button></div><p class="sub" id="holdMsg">把大拇指放在虛線上，拿起這束花</p><button id="fDraw" class="main"></button>'+
  '<section class="card"><p>我們一直很喜歡這句話。不論性別、年紀，無論你是誰，收到花都可以是一件令人開心的事。所以，我們先送你一朵雛菊。</p></section>'+
  '<section class="card"><div class="row">'+img('daisy','雛菊','dz')+'<div><span class="mk">雛菊的花語</span><ul><li>純潔與天真</li><li>希望與新的開始</li><li>和平與快樂</li></ul></div></div><p>你喜歡哪一個，就是我們送給你的涵義！還喜歡什麼花呢？有機會的話，也為自己準備一束吧！</p></section>'+
  '<section class="card"><span class="mk">小巧思！</span><div class="row"><p>仔細看看花束下方，有一個虛線畫成的大拇指。試著把你的手放上去，就像是親手拿著這束花一樣！</p>'+img('thumb','大拇指示意','th')+'</div></section>');
  const t=$('thumb'),h=$('hold'),on=v=>{h.classList.toggle('held',v);$('holdMsg').textContent=v?'花在你手上了，送給自己。':'把大拇指放在虛線上，拿起這束花'};
  t.addEventListener('pointerdown',e=>{t.setPointerCapture(e.pointerId);on(true)});['pointerup','pointercancel','blur'].forEach(n=>t.addEventListener(n,()=>on(false)));
  t.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')on(true)});t.addEventListener('keyup',()=>on(false));t.addEventListener('contextmenu',e=>e.preventDefault());
- const finish=pad($('fbase'),$('flive'),'bouquet');ovClean=finish;
- const label=()=>$('fDraw').textContent=S.bouquet?'繼續畫花':'在花束上畫花';
- const drawMode=v=>{finish();label();$('fTools').hidden=!v;h.classList.toggle('drawing',v);$('fDraw').hidden=v;$('holdMsg').hidden=v;(v?$('fTools'):h).scrollIntoView({block:v?'start':'center'})};
- label();$('fDraw').onclick=()=>drawMode(true);$('fDone').onclick=()=>drawMode(false)}
+ const base=$('fbase'),live=$('flive'),b=base.getContext('2d'),l=live.getContext('2d'),W=base.width,H=base.height;
+ let fl=Array.isArray(S.flowers)?S.flowers.filter(f=>f&&FL.some(x=>x[0]===f.k)).slice(0,FMAX):[],sel=-1,drag=null,wipeArm=0;
+ const keep=()=>{S.flowers=fl;save()};
+ const sync=()=>{const f=fl[sel];$('fsize').disabled=$('frot').disabled=$('fdel').disabled=!f;if(f){$('fsize').value=Math.round(f.s*100);$('frot').value=Math.round(f.r*180/Math.PI)}};
+ const draw=()=>{b.clearRect(0,0,W,H);fl.forEach(f=>drawFlower(b,f));l.clearRect(0,0,W,H);const f=fl[sel];if(f&&h.classList.contains('drawing')){l.save();l.translate(f.x,f.y);l.rotate(f.r);l.scale(f.s,f.s);l.strokeStyle='#2f6fb5';l.lineWidth=3/f.s;l.setLineDash([9,7]);l.beginPath();l.arc(0,0,84,0,6.283);l.stroke();l.restore()}};
+ const msg=m=>{const e=$('fmsg');e.textContent=m||'';e.hidden=!m};
+ const hitF=(x,y)=>{for(let i=fl.length-1;i>=0;i--){const f=fl[i],dx0=x-f.x,dy0=y-f.y,c=Math.cos(-f.r),s2=Math.sin(-f.r),dx=(dx0*c-dy0*s2)/f.s,dy=(dx0*s2+dy0*c)/f.s;if(Math.hypot(dx,dy)<80||(Math.abs(dx)<20&&dy>0&&dy<260))return i}return-1};
+ const at=e=>{const r=live.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+ live.addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=at(e),i=hitF(x,y);sel=i;sync();if(i>=0){live.setPointerCapture(e.pointerId);drag={id:e.pointerId,dx:fl[i].x-x,dy:fl[i].y-y};fl.push(fl.splice(i,1)[0]);sel=fl.length-1}draw()});
+ live.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const[x,y]=at(e),f=fl[sel];f.x=clamp(x+drag.dx,30,W-30);f.y=clamp(y+drag.dy,40,H*.4);draw()});
+ const up=e=>{if(!drag||e&&e.pointerId!==drag.id)return;drag=null;keep()};live.addEventListener('pointerup',up);live.addEventListener('pointercancel',up);
+ $('sheet').querySelectorAll('[data-fk]').forEach(x=>x.onclick=()=>{if(fl.length>=FMAX){msg('一束最多插 '+FMAX+' 朵，可以先移除一朵再加');return}msg('');
+  fl.push({k:x.dataset.fk,x:150+Math.random()*340,y:165+Math.random()*110,s:.9,r:(Math.random()-.5)*.6,c:null});sel=fl.length-1;sync();draw();keep()});
+ $('fsize').oninput=e=>{const f=fl[sel];if(f){f.s=e.target.value/100;draw()}};$('frot').oninput=e=>{const f=fl[sel];if(f){f.r=e.target.value*Math.PI/180;draw()}};
+ $('fsize').onchange=$('frot').onchange=keep;
+ $('fcolor').onclick=()=>{if(!fl.length){msg('先從下面選一朵花吧');return}msg('');fl.forEach(f=>f.c=randColor(f.k));draw();keep()};
+ $('fdel').onclick=()=>{if(sel>=0){fl.splice(sel,1);sel=-1;sync();draw();keep()}};
+ $('fwipe').onclick=()=>{const w=$('fwipe');if(!wipeArm){w.textContent='再按一次清空';wipeArm=setTimeout(()=>{wipeArm=0;w.textContent='全部清空'},2500);return}clearTimeout(wipeArm);wipeArm=0;w.textContent='全部清空';fl=[];sel=-1;sync();draw();keep()};
+ ovClean=()=>{up();clearTimeout(wipeArm)};
+ const label=()=>$('fDraw').textContent=fl.length?'繼續插花':'在花束上插花';
+ const drawMode=v=>{if(!v){sel=-1;sync()}label();$('fTools').hidden=!v;h.classList.toggle('drawing',v);$('fDraw').hidden=v;$('holdMsg').hidden=v;draw();(v?$('fTools'):h).scrollIntoView({block:v?'start':'center'})};
+ label();draw();$('fDraw').onclick=()=>drawMode(true);$('fDone').onclick=()=>drawMode(false)}
 
 /* ===== 扭蛋:每位觀眾抽一次 ===== */
 /* 座標對應 gum 插圖(141×193)上畫的旋鈕 */
@@ -1077,7 +1141,7 @@ function galleryBind(w,set){const im=$('phimg'),note=$('phnote'),view=$('phview'
  const key=e=>{if(e.key==='ArrowLeft')show(at-1);else if(e.key==='ArrowRight')show(at+1)};addEventListener('keydown',key);ovClean=()=>removeEventListener('keydown',key);
  show(0)}
 function openWork(w,fromList){const set=photos(w),list=sources(w,1200);
- openOv('work',X+(fromList?'<button class="back" data-do="list">← 目錄</button>':'')+(set.length?galleryHTML(set.length):list.length?'<img id="wimg" alt="'+esc(w.title)+'">':'<div class="noimg">作品照片待上傳</div>')+'<p class="num">'+esc(w.no)+'</p><h2>'+esc(w.title)+'</h2><p class="by"><i style="background:'+swatch(w)+'"></i>'+esc(w.artist)+'</p><p class="sub">'+esc([w.medium,w.size].map(oneLine).filter(Boolean).join(' / '))+'</p>'+
+ openOv('work',X+(fromList?'<button class="back" data-do="list">← 目錄</button>':'')+(set.length?galleryHTML(set.length):list.length?'<div class="wbg"><img id="wimg" alt="'+esc(w.title)+'"></div>':'<div class="noimg">作品照片待上傳</div>')+'<p class="num">'+esc(w.no)+'</p><h2>'+esc(w.title)+'</h2><p class="by"><i style="background:'+swatch(w)+'"></i>'+esc(w.artist)+'</p><p class="sub">'+esc([w.medium,w.size].map(oneLine).filter(Boolean).join(' / '))+'</p>'+
  (IXK[w.no]?'<button class="main ixgo">進入互動</button>':'')+voiceHTML(w)+(w.concept?'<section class="card"><h3>作品理念</h3><p class="pre">'+esc(w.concept)+'</p></section>':'')+'<button class="main" data-do="close">回到看展</button>');
  voiceBind();if(set.length)galleryBind(w,set);const gx=$('sheet').querySelector('.ixgo');if(gx)gx.onclick=()=>openIx(w);
  const im=$('wimg');if(im){const id2=driveId(imageOf(w));if(id2)list.splice(1,0,'https://drive.google.com/thumbnail?id='+id2+'&sz=w1200');let i=0;
@@ -1087,9 +1151,9 @@ $('pGuest').onclick=()=>{stopTour();openGuest()};$('sfab').onclick=()=>{stopTour
 /* ===== 簽到卷軸與留言本:資料存取(Google Apps Script) =====
    網址填在線上展覽試算表「設定」分頁。預覽版(SNAP)不連線,只在畫面上模擬。 */
 const demo=!!SNAP;
-async function callApi(body){
+async function callApi(body,q){
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
- try{const r=await fetch(body?DATA.signUrl:DATA.signUrl+'?a=signs&t='+Date.now(),body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal}:{signal:ctl.signal});
+ try{const r=await fetch(body?DATA.signUrl:DATA.signUrl+'?a='+(q||'signs')+'&t='+Date.now(),body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal}:{signal:ctl.signal});
   if(!r.ok)throw Error(r.status);const j=await r.json();if(!j||typeof j.ok!=='boolean')throw Error('bad reply');return j}
  finally{clearTimeout(t)}}
 const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
@@ -1238,21 +1302,43 @@ function exportHex(D){let url='';for(const[type,n,q]of[['image/png',360],['image
 
 /* ----- 留言本 ----- */
 const note={name:'',email:'',message:'',id:''};
+/* ===== 留言本:一本可以翻頁的書,看得到大家的留言(不含信箱) ===== */
+const GB={list:null,mine:[]};
+const DEMO_MSGS=[{t:'2026-12-17T20:40:00+08:00',n:'小雨',m:'每一件作品都好有溫度，尤其喜歡《界》的小木凳。'},{t:'2026-12-17T14:05:00+08:00',n:'',m:'拼圖散在桌上的樣子好可愛，好想自己動手拼拼看。'},{t:'2026-12-16T21:12:00+08:00',n:'阿哲',m:'謝謝你們辦這個展，在線上走一圈真的有種到現場的感覺。'},{t:'2026-12-16T09:30:00+08:00',n:'Mina',m:'扭蛋抽到的紙條，讓我想了一整天。'}];
+const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?'':d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};
+function fetchMsgs(){return demo?Promise.resolve(DEMO_MSGS):ready.then(()=>{if(!DATA.signUrl)throw Error('off');return callApi(null,'msgs')}).then(j=>{if(!j.ok)throw Error(j.reason);return Array.isArray(j.msgs)?j.msgs:[]})}
 function openGuest(){
- openOv('guest',X+'<h2><span class="mk">留言本</span></h2><p class="private">留言內容只有主辦方看得到</p><form id="gform" class="form" novalidate>'+
- '<label>名字 <small>可以填暱稱（選填）</small><input id="gname" maxlength="30" autocomplete="nickname"></label>'+
- '<label>信箱 <small>選填</small><input id="gmail" type="email" maxlength="100" autocomplete="email" inputmode="email"></label>'+
- '<label>留言<textarea id="gmsgbox" maxlength="500" placeholder="想說的話寫在這裡"></textarea></label><p class="err" id="gerr" role="alert" hidden></p><button id="gsend" class="main" type="submit">送出留言</button></form>');
- const f={name:$('gname'),email:$('gmail'),message:$('gmsgbox')};for(const k in f){f[k].value=note[k];f[k].oninput=()=>{note[k]=f[k].value;note.id=''}}
- const fail=m=>{$('gerr').textContent=m;$('gerr').hidden=false};let sending=false;
- $('gform').onsubmit=e=>{e.preventDefault();if(sending)return;const name=note.name.trim(),email=note.email.trim(),message=note.message.trim();
-  if(!message){fail('留言還是空的喔');f.message.focus();return}
-  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail('信箱格式好像不對，不想填可以留空');f.email.focus();return}
-  const b=$('gsend');sending=true;b.disabled=true;b.textContent='送出中…';$('gerr').hidden=true;note.id=note.id||newId();const id=note.id;
-  (demo?wait(600).then(()=>({ok:true})):ready.then(()=>{if(!DATA.signUrl)throw Error('off');return callApi({a:'msg',id,name,email,message})}))
-  .then(j=>{if(!j.ok)throw Error(j.reason);note.message='';note.id='';if(b.isConnected)openLetter()})
-  .catch(err=>{if(b.isConnected)fail(err.message==='off'?'留言功能準備中，晚點再來留言':'送出失敗，請檢查網路後再按一次')})
-  .finally(()=>{sending=false;if(b.isConnected){b.disabled=false;b.textContent='送出留言'}})}}
+ openOv('guest',X+'<h2><span class="mk">留言本</span></h2><div class="gbook" id="gbook"><p class="gload">翻開留言本…</p></div><div class="gnav" id="gnav" hidden><button id="gprev" type="button">‹ 上一頁</button><span id="gnum" aria-live="polite"></span><button id="gnext" type="button">下一頁 ›</button></div><button id="gwrite" class="ghost" type="button" hidden>寫下我的留言</button>');
+ const PER=3;let msgs=[],pg=0,state=GB.list?'ok':'load',sending=false,anim='';
+ const merged=l=>{const ids=new Set(l.map(x=>x.i).filter(Boolean));return GB.mine.filter(x=>!ids.has(x.i)).concat(l)};
+ const total=()=>Math.ceil(msgs.length/PER)+1,writePage=()=>total()-1;
+ const entry=x=>'<div class="gent"><time>'+esc(fmtDate(x.t))+'</time><b>'+esc(x.n||'匿名')+'</b><p>'+esc(x.m)+'</p></div>';
+ const formHTML=()=>'<form id="gform" class="form" novalidate><p class="gtitle">寫下你的留言</p>'+(state==='fail'?'<p class="gnote">大家的留言暫時讀不到，不過你還是可以留言。</p>':!msgs.length?'<p class="gnote">還沒有人留言，你可以是第一個。</p>':'')+
+  '<label>名字 <small>可以填暱稱（選填）</small><input id="gname" maxlength="30" autocomplete="nickname"></label>'+
+  '<label>信箱 <small>選填，不會顯示在留言本上</small><input id="gmail" type="email" maxlength="100" autocomplete="email" inputmode="email"></label>'+
+  '<label>留言<textarea id="gmsgbox" maxlength="500" placeholder="想說的話寫在這裡"></textarea></label><p class="err" id="gerr" role="alert" hidden></p><button id="gsend" class="main" type="submit">送出留言</button></form>';
+ const render=()=>{const bk=$('gbook');if(!bk)return;
+  if(state==='load'){bk.innerHTML='<p class="gload">翻開留言本…</p>';$('gnav').hidden=true;$('gwrite').hidden=true;return}
+  const T=total();pg=Math.max(0,Math.min(pg,T-1));const isW=pg===writePage();
+  bk.innerHTML='<div class="gpage '+anim+'">'+(isW?formHTML():msgs.slice(pg*PER,pg*PER+PER).map(entry).join(''))+'</div>';
+  $('gnav').hidden=T<2;$('gnum').textContent=isW?'寫留言':'第 '+(pg+1)+' / '+(T-1)+' 頁';$('gprev').disabled=pg===0;$('gnext').disabled=isW;$('gwrite').hidden=isW;
+  if(isW)bindForm()};
+ const go=d=>{anim=d>0?'fr':'fl';pg+=d;render();$('gbook').scrollIntoView({block:'nearest'})};
+ const bindForm=()=>{const f={name:$('gname'),email:$('gmail'),message:$('gmsgbox')};for(const k in f){f[k].value=note[k];f[k].oninput=()=>{note[k]=f[k].value;note.id=''}}
+  const fail=m=>{$('gerr').textContent=m;$('gerr').hidden=false};
+  $('gform').onsubmit=e=>{e.preventDefault();if(sending)return;const name=note.name.trim(),email=note.email.trim(),message=note.message.trim();
+   if(!message){fail('留言還是空的喔');f.message.focus();return}
+   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail('信箱格式好像不對，不想填可以留空');f.email.focus();return}
+   const b=$('gsend');sending=true;b.disabled=true;b.textContent='送出中…';$('gerr').hidden=true;note.id=note.id||newId();const id=note.id;
+   (demo?wait(600).then(()=>({ok:true})):ready.then(()=>{if(!DATA.signUrl)throw Error('off');return callApi({a:'msg',id,name,email,message})}))
+   .then(j=>{if(!j.ok)throw Error(j.reason);GB.mine.unshift({t:new Date().toISOString(),n:name,m:message,i:id});GB.list=null;note.message='';note.id='';if(b.isConnected)openLetter()})
+   .catch(err=>{if(b.isConnected)fail(err.message==='off'?'留言功能準備中，晚點再來留言':'送出失敗，請檢查網路後再按一次')})
+   .finally(()=>{sending=false;if(b.isConnected){b.disabled=false;b.textContent='送出留言'}})}};
+ $('gprev').onclick=()=>go(-1);$('gnext').onclick=()=>go(1);$('gwrite').onclick=()=>{anim='fr';pg=writePage();render();$('gbook').scrollIntoView({block:'nearest'})};
+ if(GB.list){msgs=merged(GB.list)}
+ /* 先看到留言;背景重新讀一次,讀到新的就更新(只在還停在第一頁時更新,避免打斷閱讀) */
+ fetchMsgs().then(l=>{GB.list=l;const first=state==='load';msgs=merged(l);if(first||pg===0){state='ok';render()}}).catch(()=>{if(state==='load'){state=GB.list?'ok':'fail';msgs=merged(GB.list||[]);pg=writePage();render()}});
+ if(state==='ok')render();else render()}
 const IG='https://www.instagram.com/ecasso_acy/';
 function openLetter(){openOv('letter',X+'<article class="paperletter"><p>謝謝你在線上一起參與我們的<br>《我之所以是我》藝術展覽，<br>很期待下次我們見面會是實體，<br>也好奇你之所以是你是什麼？</p><p>當然，我們也還在尋找著，<br>歡迎你也用自己喜歡的方式<br>創作記錄自己，</p><p>最後，也想請你追蹤我們電卡索。</p></article>'+
  '<div class="env"><a href="'+IG+'" target="_blank" rel="noopener" aria-label="開啟電卡索 Instagram"><img src="'+ASSET.qr+'" alt="電卡索 Instagram QR Code：ecasso_acy"></a><span class="cap">點一下 QR Code 追蹤電卡索</span></div>')}
